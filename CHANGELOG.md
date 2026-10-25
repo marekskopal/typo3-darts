@@ -5,6 +5,14 @@ All notable changes to `ms_darts` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-10-25
+
+### Fixed
+
+- **Darts - Team list**: requesting the `processCode` action without a `code` argument (e.g. crawlers or reloads hitting the login form URL via GET) no longer throws `RequiredArgumentMissingException`; it redirects back to the team list.
+- `LoginCodeService` rejects empty login codes, so they can never match a team whose login code is blank.
+- `GroupRepository::findAllAsList()` passes PHPStan against TYPO3 14.3.10, which narrowed the `Repository::findAll()` return type, while staying compatible with TYPO3 13.4.
+
 ## [1.0.0] - 2026-05-30
 
 Initial public release of the TYPO3 darts league extension.
@@ -31,4 +39,5 @@ Initial public release of the TYPO3 darts league extension.
 - PHP 8.3 or newer.
 - TYPO3 13.4 LTS or 14.3+.
 
+[1.0.1]: https://github.com/marekskopal/typo3-darts/releases/tag/v1.0.1
 [1.0.0]: https://github.com/marekskopal/typo3-darts/releases/tag/v1.0.0
