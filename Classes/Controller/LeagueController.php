@@ -35,9 +35,11 @@ class LeagueController extends ActionController
         return $this->htmlResponse();
     }
 
-    public function processCodeAction(string $code): ResponseInterface
+    public function processCodeAction(string $code = ''): ResponseInterface
     {
-        $this->loginCodeService->authorize($code);
+        if ($code !== '') {
+            $this->loginCodeService->authorize($code);
+        }
 
         return $this->redirect('teamList');
     }

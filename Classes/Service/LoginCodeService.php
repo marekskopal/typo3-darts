@@ -17,6 +17,10 @@ class LoginCodeService
 
     public function authorize(string $code): bool
     {
+        if (trim($code) === '') {
+            return false;
+        }
+
         $team = $this->teamRepository->findByLoginCode($code)->getFirst();
         if ($team === null) {
             return false;
