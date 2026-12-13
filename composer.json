@@ -1,7 +1,7 @@
 {
     "name": "marekskopal/typo3-darts",
     "type": "typo3-cms-extension",
-    "description": "Darts league plugin for TYPO3 CMS",
+    "description": "Darts - Darts league plugin for TYPO3 CMS",
     "keywords": [
         "TYPO3",
         "darts",
@@ -46,7 +46,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "ms_darts"
+            "extension-key": "ms_darts",
+            "version": "1.0.1",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     },
     "config": {
